@@ -1,0 +1,31 @@
+services:
+  - type: worker
+    name: orbitstack-telegram-support
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: WEBSITE_URL
+        value: https://tools.orbitstack.in
+      - key: DATABASE_PATH
+        value: /var/data/support.db
+    disk:
+      name: orbitstack-support-data
+      mountPath: /var/data
+      sizeGB: 1
